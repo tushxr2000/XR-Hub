@@ -3,157 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XR-Hub — Official App Studio &amp; Verified Downloads</title>
-  <meta name="description" content="XR-Hub is the official home for BEAT-XR and upcoming native mobile applications. Explore features, release notes, security specs, and verified direct downloads." />
+  <title>XR-Hub — Independent Native App Studio</title>
+  <meta name="description" content="XR-Hub is an independent software studio crafting fast, private, fluid-designed Android and web applications. New releases launching soon." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M4 4L20 20M20 4L4 20" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="12" cy="12" r="3.5" fill="#e9d5ff"/>
-          </svg>
-        </span>
-        <span class="fluid-text">XR-HUB</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#apps">Apps</a>
-        <a href="#install">How to Download</a>
-        <a href="#security">Security</a>
-        <a href="privacy.html">Privacy</a>
-      </nav>
-      <a href="#apps" class="btn btn-primary btn-sm">Explore Apps</a>
-    </div>
-  </header>
+  <div class="bg-auroras" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <span class="eyebrow">✦ Official Developer App Portal</span>
-        <h1>Next-Gen Native Apps.<br /><span class="fluid-text">Built at XR-Hub.</span></h1>
-        <p>
-          Discover, verify, and download every application crafted under the XR-Hub studio — starting with
-          <strong>BEAT-XR</strong>, our ad-free global music player and Creator Studio.
-        </p>
-        <div class="hero-actions">
-          <a href="#apps" class="btn btn-primary">Browse &amp; Download Apps</a>
-          <a href="#install" class="btn btn-secondary">Installation Guide</a>
+  <div class="site-shell">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <img src="favicon.svg" alt="XR-Hub Logo" />
+          <span class="fluid-text">XR-HUB</span>
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#upcoming">Upcoming Apps</a>
+          <a href="#craft">Our Craft</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#connect">Updates</a>
+        </nav>
+        <a href="#connect" class="btn btn-primary btn-sm nav-cta">Stay Updated</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="emblem-stage reveal">
+            <svg class="orbit-svg" viewBox="0 0 180 180" fill="none">
+              <defs>
+                <linearGradient id="haloGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E9D5FF"/>
+                  <stop offset="45%" stop-color="#A855F7"/>
+                  <stop offset="80%" stop-color="#EC4899" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#6D28D9" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <circle cx="90" cy="90" r="82" stroke="url(#haloGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="180 340"/>
+              <circle cx="90" cy="8" r="4" fill="#F3E8FF"/>
+            </svg>
+            <img src="favicon.svg" alt="XR-Hub Official Emblem" class="hero-icon" />
+          </div>
+
+          <div class="status-pill reveal">
+            <span class="pulse-dot"></span>
+            Studio Portal Online • Releases Launching Soon
+          </div>
+
+          <h1 class="reveal">Crafting Fluid,<br /><span class="fluid-text">Private Digital Apps.</span></h1>
+
+          <p class="hero-sub reveal">
+            Welcome to <strong>XR-Hub</strong> — the official home for upcoming native Android and web applications
+            designed with modern motion, hardware-grade privacy, and zero ad clutter.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="#upcoming" class="btn btn-primary">Preview Upcoming Apps</a>
+            <a href="#craft" class="btn btn-ghost">Explore Studio Philosophy</a>
+          </div>
+
+          <div class="metrics reveal">
+            <div class="metric-card"><div class="metric-num fluid-text">XR-HUB</div><div class="metric-label">Independent Studio</div></div>
+            <div class="metric-card"><div class="metric-num">AES-256</div><div class="metric-label">Security Standard</div></div>
+            <div class="metric-card"><div class="metric-num">100%</div><div class="metric-label">Ad-Free Vision</div></div>
+            <div class="metric-card"><div class="metric-num">EN / ES</div><div class="metric-label">Bilingual Native</div></div>
+          </div>
         </div>
-        <div class="stats-bar">
-          <div class="stat-card">
-            <div class="stat-value" id="statLiveApps">1</div>
-            <div class="stat-label">Live Release</div>
+      </section>
+
+      <section class="section" id="upcoming">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-tag">Future Releases</div>
+            <h2>What’s Building at XR-Hub <span class="wave-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span></h2>
+            <p>Public downloads will open here once each release finishes final testing and store verification.</p>
           </div>
-          <div class="stat-card">
-            <div class="stat-value" id="statTotalApps">3</div>
-            <div class="stat-label">Studio Projects</div>
+
+          <div class="cards-grid">
+            <article class="tilt-card reveal">
+              <span class="card-badge badge-purple">Flagship • Coming Soon</span>
+              <div class="card-icon">♪</div>
+              <h3>BEAT-XR</h3>
+              <p>A next-generation ad-free music player, global catalog discovery engine, and encrypted Creator Studio built natively for Android.</p>
+              <div class="tag-row"><span class="mini-tag">Music &amp; Audio</span><span class="mini-tag">Creator Studio</span><span class="mini-tag">Offline Vault</span></div>
+            </article>
+
+            <article class="tilt-card reveal">
+              <span class="card-badge badge-pink">In Design • Roadmap</span>
+              <div class="card-icon">✦</div>
+              <h3>XR-Notes</h3>
+              <p>A quiet, hardware-encrypted creative workspace for ideas, lyrics, and private audio sketches that stay strictly on your device.</p>
+              <div class="tag-row"><span class="mini-tag">Productivity</span><span class="mini-tag">Encrypted</span><span class="mini-tag">Offline-First</span></div>
+            </article>
+
+            <article class="tilt-card reveal">
+              <span class="card-badge badge-sky">Future Lab</span>
+              <div class="card-icon">⚡</div>
+              <h3>Upcoming XR Apps</h3>
+              <p>Every future mobile and web product created under XR-Hub will launch right here with full release notes, guides, and verified downloads.</p>
+              <div class="tag-row"><span class="mini-tag">Android</span><span class="mini-tag">Web Apps</span><span class="mini-tag">Zero Trackers</span></div>
+            </article>
           </div>
-          <div class="stat-card">
-            <div class="stat-value">AES-256</div>
-            <div class="stat-label">Hardware Security</div>
+        </div>
+      </section>
+
+      <section class="section" id="craft">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-tag">Engineering DNA</div>
+            <h2>Designed to Feel Alive, Built to Stay Safe</h2>
+            <p>Every XR-Hub application follows three core standards from the very first line of code.</p>
           </div>
-          <div class="stat-card">
-            <div class="stat-value">100%</div>
-            <div class="stat-label">Ad-Free Focus</div>
+          <div class="cards-grid">
+            <article class="tilt-card reveal"><div class="card-icon">◈</div><h3>Fluid Purple Craftsmanship</h3><p>Expressive motion, tactile dark surfaces, and crisp iconography designed to feel fast and unmistakable on every screen.</p></article>
+            <article class="tilt-card reveal"><div class="card-icon">🛡</div><h3>Privacy by Default</h3><p>Hardware Keystore encryption, strong salted password hashing, and transparent permissions—never ad-tech surveillance.</p></article>
+            <article class="tilt-card reveal"><div class="card-icon">⚙</div><h3>True Native Speed</h3><p>Engineered cleanly in Kotlin, Jetpack Compose, and modern web standards so apps launch fast and stay lightweight.</p></article>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="roadmap">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-tag">Studio Timeline</div>
+            <h2>Launch Roadmap</h2>
+            <p>How XR-Hub is rolling out from studio foundation to public releases.</p>
+          </div>
+          <div class="timeline">
+            <div class="phase-card reveal"><div class="phase-step">Phase 01 • Active Now</div><h3>XR-Hub Official Web Portal</h3><p>Establishing the official XR-Hub brand identity, studio home, and legal compliance pages on the web.</p></div>
+            <div class="phase-card reveal"><div class="phase-step">Phase 02 • Up Next</div><h3>First Public App Release</h3><p>Opening verified direct downloads, installation guides, and Google Play Store links once final QA is complete.</p></div>
+            <div class="phase-card reveal"><div class="phase-step">Phase 03 • Future</div><h3>Expanding XR Ecosystem</h3><p>Launching new creative utilities and companion apps under the unified XR-Hub banner.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="connect">
+        <div class="container">
+          <div class="cta-box reveal">
+            <h2>Be First When <span class="fluid-text">XR-Hub</span> Launches</h2>
+            <p>Public app releases and store links will go live here soon. Bookmark XR-Hub or drop your email for future launch updates.</p>
+            <form class="notify-form" id="notifyForm">
+              <input type="email" id="notifyEmail" placeholder="Enter your email address..." required />
+              <button type="submit" class="btn btn-primary">Notify Me</button>
+            </form>
+            <div class="notify-status" id="notifyStatus"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="favicon.svg" alt="" width="26" height="26" style="border-radius:7px;" />
+          <strong class="fluid-text" style="letter-spacing:0.08em;">XR-HUB</strong>
+          <span>© 2026 XR-Hub Studio. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="apps">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Applications &amp; Releases</h2>
-            <p>Direct verified APK downloads, full feature specs, permissions, and version history for all XR-Hub apps.</p>
-          </div>
-        </div>
-
-        <div class="catalog-controls">
-          <input type="search" id="appSearch" class="search-input" placeholder="Search XR-Hub apps or features..." />
-          <div class="filter-pills" id="categoryPills"></div>
-        </div>
-
-        <div class="apps-grid" id="appsGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="install">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>How to Download &amp; Install</h2>
-            <p>Follow these quick steps to install official XR-Hub Android APKs safely on your phone or Windows PC.</p>
-          </div>
-        </div>
-
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab-btn active" data-platform="android">Android Phone / Tablet</button>
-          <button type="button" class="tab-btn" data-platform="bluestacks">Windows PC (BlueStacks)</button>
-        </div>
-
-        <div class="steps-grid" id="installSteps"></div>
-      </div>
-    </section>
-
-    <section class="section" id="security">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Built for Privacy &amp; Transparency</h2>
-            <p>Every XR-Hub release ships with verifiable checksums, minimal permissions, and modern Android encryption.</p>
-          </div>
-        </div>
-        <div class="trust-grid">
-          <div class="trust-card">
-            <h3>Hardware Keystore Encryption</h3>
-            <p>Sensitive app vaults and creator login sessions are sealed with AES-256-GCM keys inside Android Hardware Keystore.</p>
-          </div>
-          <div class="trust-card">
-            <h3>OWASP Account Protection</h3>
-            <p>Creator Studio accounts use PBKDF2-HMAC-SHA512 salted password hashing and automatic brute-force login cooldowns.</p>
-          </div>
-          <div class="trust-card">
-            <h3>SHA-256 Verified Releases</h3>
-            <p>Every APK published on XR-Hub includes its exact SHA-256 fingerprint so users can verify file integrity before installing.</p>
-          </div>
-          <div class="trust-card">
-            <h3>Clean Native Performance</h3>
-            <p>Engineered natively in Kotlin, Jetpack Compose, and Media3 ExoPlayer with zero intrusive ad trackers.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="modal-backdrop" id="appModalBackdrop" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-header">
-        <strong class="fluid-text" style="font-size:1.1rem;letter-spacing:0.06em;">XR-HUB APP DETAILS</strong>
-        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close">✕</button>
-      </div>
-      <div id="appModalBody"></div>
-    </div>
+    </footer>
   </div>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>
-        <strong class="fluid-text" style="letter-spacing:0.08em;">XR-HUB</strong>
-        <span style="margin-left:8px;">© 2026 XR-Hub Independent App Studio. All rights reserved.</span>
-      </div>
-      <div class="footer-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="delete-account.html">Account Deletion</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="apps-data.js"></script>
-  <script src="app.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
