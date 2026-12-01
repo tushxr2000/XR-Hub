@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XR-Hub — Official App Studio &amp; Verified Downloads</title>
+  <meta name="description" content="XR-Hub is the official home for BEAT-XR and upcoming native mobile applications. Explore features, release notes, security specs, and verified direct downloads." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 4L20 20M20 4L4 20" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="3.5" fill="#e9d5ff"/>
+          </svg>
+        </span>
+        <span class="fluid-text">XR-HUB</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#apps">Apps</a>
+        <a href="#install">How to Download</a>
+        <a href="#security">Security</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <a href="#apps" class="btn btn-primary btn-sm">Explore Apps</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">✦ Official Developer App Portal</span>
+        <h1>Next-Gen Native Apps.<br /><span class="fluid-text">Built at XR-Hub.</span></h1>
+        <p>
+          Discover, verify, and download every application crafted under the XR-Hub studio — starting with
+          <strong>BEAT-XR</strong>, our ad-free global music player and Creator Studio.
+        </p>
+        <div class="hero-actions">
+          <a href="#apps" class="btn btn-primary">Browse &amp; Download Apps</a>
+          <a href="#install" class="btn btn-secondary">Installation Guide</a>
+        </div>
+        <div class="stats-bar">
+          <div class="stat-card">
+            <div class="stat-value" id="statLiveApps">1</div>
+            <div class="stat-label">Live Release</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statTotalApps">3</div>
+            <div class="stat-label">Studio Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">AES-256</div>
+            <div class="stat-label">Hardware Security</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Ad-Free Focus</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Applications &amp; Releases</h2>
+            <p>Direct verified APK downloads, full feature specs, permissions, and version history for all XR-Hub apps.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <input type="search" id="appSearch" class="search-input" placeholder="Search XR-Hub apps or features..." />
+          <div class="filter-pills" id="categoryPills"></div>
+        </div>
+
+        <div class="apps-grid" id="appsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How to Download &amp; Install</h2>
+            <p>Follow these quick steps to install official XR-Hub Android APKs safely on your phone or Windows PC.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-platform="android">Android Phone / Tablet</button>
+          <button type="button" class="tab-btn" data-platform="bluestacks">Windows PC (BlueStacks)</button>
+        </div>
+
+        <div class="steps-grid" id="installSteps"></div>
+      </div>
+    </section>
+
+    <section class="section" id="security">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Built for Privacy &amp; Transparency</h2>
+            <p>Every XR-Hub release ships with verifiable checksums, minimal permissions, and modern Android encryption.</p>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card">
+            <h3>Hardware Keystore Encryption</h3>
+            <p>Sensitive app vaults and creator login sessions are sealed with AES-256-GCM keys inside Android Hardware Keystore.</p>
+          </div>
+          <div class="trust-card">
+            <h3>OWASP Account Protection</h3>
+            <p>Creator Studio accounts use PBKDF2-HMAC-SHA512 salted password hashing and automatic brute-force login cooldowns.</p>
+          </div>
+          <div class="trust-card">
+            <h3>SHA-256 Verified Releases</h3>
+            <p>Every APK published on XR-Hub includes its exact SHA-256 fingerprint so users can verify file integrity before installing.</p>
+          </div>
+          <div class="trust-card">
+            <h3>Clean Native Performance</h3>
+            <p>Engineered natively in Kotlin, Jetpack Compose, and Media3 ExoPlayer with zero intrusive ad trackers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="appModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <strong class="fluid-text" style="font-size:1.1rem;letter-spacing:0.06em;">XR-HUB APP DETAILS</strong>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div id="appModalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong class="fluid-text" style="letter-spacing:0.08em;">XR-HUB</strong>
+        <span style="margin-left:8px;">© 2026 XR-Hub Independent App Studio. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="delete-account.html">Account Deletion</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="apps-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
